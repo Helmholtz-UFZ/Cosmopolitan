@@ -84,7 +84,7 @@ How env vars reach containers (see `docker-compose.yml`):
   lags behind `init.sql` (missing tables and columns). A schema change that the
   deployed app needs must land on `somweb_prod` before the deploy; check with
   `./schema_diff.sh postgres.intranet.ufz.de somweb_prod somweb_prod_rw`.
-- Secrets are pulled from the K8s Secret `custom-met-cosmopolitan.secrets` using
+- Secrets are pulled from the K8s Secret `cosmopolitan.secrets` using
   `secretKeyRef`. Env var → key:
 
   | Env var | Secret key |
@@ -108,7 +108,7 @@ How env vars reach containers (see `docker-compose.yml`):
 3. Add a `getenv()` call and module-level constant in `config.py`.
 4. If it is a secret in production, add a `secretKeyRef` to both `values.yaml`
    files and have the key added to the cluster Secret
-   `custom-met-cosmopolitan.secrets`.
+   `cosmopolitan.secrets`.
 5. If `env_prod` will not have the value at build time, add a placeholder line
    to `additional_lines_map` in `test/test_env.py`.
 6. Run `./run_pytest.sh` — `test_env.py` will catch any missing vars.

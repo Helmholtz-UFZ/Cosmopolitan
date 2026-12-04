@@ -31,7 +31,7 @@ frontend:
     - name: "EMAIL_PASSWORD"
       valueFrom:
         secretKeyRef:
-          name: "custom-met-cosmopolitan.secrets"
+          name: "cosmopolitan.secrets"
           key: "EMAIL_PASSWORD"
     - name: "FLASK_DEBUG"
       value: "0"
@@ -50,7 +50,7 @@ frontend:
     - name: "OBJECT_STORAGE_SECRET_KEY"
       valueFrom:
         secretKeyRef:
-          name: "custom-met-cosmopolitan.secrets"
+          name: "cosmopolitan.secrets"
           key: "OBJECT_STORAGE_SECRET_KEY"
     - name: "POSTGRES_DB"
       value: "somweb_prod"
@@ -63,12 +63,12 @@ frontend:
     - name: "POSTGRES_PASSWORD"
       valueFrom:
         secretKeyRef:
-          name: "custom-met-cosmopolitan.secrets"
+          name: "cosmopolitan.secrets"
           key: "DB_PW"
     - name: "CLUSTER_TOKEN"
       valueFrom:
         secretKeyRef:
-          name: "custom-met-cosmopolitan.secrets"
+          name: "cosmopolitan.secrets"
           key: "CLUSTER_TOKEN"
     - name: "WEB_OUTSIDE_URL"
       value: "https://cosmopolitan.web.app.ufz.de"
@@ -152,7 +152,7 @@ worker:
     - name: "EMAIL_PASSWORD"
       valueFrom:
         secretKeyRef:
-          name: "custom-met-cosmopolitan.secrets"
+          name: "cosmopolitan.secrets"
           key: "EMAIL_PASSWORD"
     - name: "FLASK_DEBUG"
       value: "0"
@@ -171,7 +171,7 @@ worker:
     - name: "OBJECT_STORAGE_SECRET_KEY"
       valueFrom:
         secretKeyRef:
-          name: "custom-met-cosmopolitan.secrets"
+          name: "cosmopolitan.secrets"
           key: "OBJECT_STORAGE_SECRET_KEY"
     - name: "POSTGRES_DB"
       value: "somweb_prod"
@@ -184,12 +184,12 @@ worker:
     - name: "POSTGRES_PASSWORD"
       valueFrom:
         secretKeyRef:
-          name: "custom-met-cosmopolitan.secrets"
+          name: "cosmopolitan.secrets"
           key: "DB_PW"
     - name: "CLUSTER_TOKEN"
       valueFrom:
         secretKeyRef:
-          name: "custom-met-cosmopolitan.secrets"
+          name: "cosmopolitan.secrets"
           key: "CLUSTER_TOKEN"
     - name: "WEB_OUTSIDE_URL"
       value: "https://cosmopolitan.web.app.ufz.de"
