@@ -32,8 +32,10 @@ The API exposes Things by numeric id; the app maps those ids with the Postgres t
 Sensors are added and edited through the sensor management page, not in code.
 
 > **Gotcha:** the table is a manually maintained mirror of the API. `check_things()` compares
-> the live API against it and **raises** ("New things found in STI API. Please update the
-> timeio_info table …") when a Thing is missing. New sensors do **not** flow in automatically.
+> the live API against it and **logs a warning** (thing id, name, datastream mapping) for every
+> Thing that is neither registered nor ignored. It does not raise: unknown Things are skipped, the
+> update continues for the registered ones. New sensors do **not** flow in automatically; register
+> or ignore them on `/sensor_management`.
 
 ## Updating measurements
 

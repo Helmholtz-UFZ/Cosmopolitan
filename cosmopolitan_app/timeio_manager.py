@@ -260,7 +260,7 @@ class TimeIOManager:
 
     @classmethod
     def check_things(cls) -> None:
-        """Check if the known things are available using database."""
+        """Log API things that are neither registered nor ignored; never raises for them."""
         log.info("Checking if all things are available.")
 
         # Get current sensor mappings from database
@@ -305,16 +305,12 @@ class TimeIOManager:
 
         if len(new_thing_datastream_dict) > 0:
             log.warning(
-                "Please add new things to datastream_ids:\n"
-                + pformat(new_thing_datastream_dict),
-            )
-            log.warning(
-                "Please add new things to thing_info_dict:\n"
+                "Unregistered things are skipped by the update. Register or ignore "
+                "them on the /sensor_management page:\n"
+                "datastreams:\n"
+                + pformat(new_thing_datastream_dict)
+                + "\nnames:\n"
                 + pformat(new_thing_info_dict),
-            )
-            raise ValueError(
-                "New things found in STI API. Please update the timeio_info table "
-                "in the database."
             )
 
 

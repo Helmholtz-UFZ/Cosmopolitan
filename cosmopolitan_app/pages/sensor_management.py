@@ -128,6 +128,26 @@ def valid_datastreams(json_value, sensor_type, ignored=False) -> (bool, str):
     return True, ""
 
 
+def prefill_datastreams(datastreams: list[dict]) -> dict[str, str]:
+    """Build the datastreams prefill for a new ``station`` from TimeIO datastreams.
+
+    Values are the measurement part of the STA name (``name.split(":")[-2]``, as in
+    ``TimeIOManager.check_things``). Only "Neutron counts" streams are kept, since
+    the default type is ``station``; among several, the one without a suffix after
+    the last colon wins. Without any neutron stream, all streams are returned so
+    the user can edit them.
+    """
+    shortened = {str(ds["@iot.id"]): ds["name"].split(":")[-2] for ds in datastreams}
+    neutron = [
+        ds for ds in datastreams if shortened[str(ds["@iot.id"])] == "Neutron counts"
+    ]
+    if not neutron:
+        return shortened
+    unsuffixed = [ds for ds in neutron if ds["name"].split(":")[-1] == ""]
+    chosen = unsuffixed if unsuffixed else neutron
+    return {str(ds["@iot.id"]): "Neutron counts" for ds in chosen}
+
+
 def shorten_json_string(s):
     """Shorten a JSON string for display purposes."""
     max_length = 30
@@ -665,11 +685,7 @@ def populate_edit_form(db_selected, api_selected, db_store_data):
 
         # Get datastreams from TimeIO API
         datastreams = TimeIOManager.get_datastreams_of_thing(sensor_id)
-        datastreams = (
-            {str(ds["@iot.id"]): ds["name"] for ds in datastreams}
-            if datastreams
-            else {}
-        )
+        datastreams = prefill_datastreams(datastreams) if datastreams else {}
         formatted_json = json.dumps(datastreams, indent=2) if datastreams else "{}"
 
         # Convert API data to database format
