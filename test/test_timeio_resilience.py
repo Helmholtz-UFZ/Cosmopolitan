@@ -204,6 +204,28 @@ def test_an_unexpected_error_on_a_day_is_recorded_as_a_failed_day(two_day_update
     ]
 
 
+def test_an_unregistered_thing_is_logged_and_does_not_stop_the_update(caplog):
+    """A Thing neither registered nor ignored is a warning, not a ValueError."""
+    unknown = {"@iot.id": 999, "name": "CRNS - Unknown"}
+    with (
+        patch.object(TimeIOManager, "get_thing_info_dict", return_value={}),
+        patch.object(TimeIOManager, "get_thing_datastream_dict", return_value={}),
+        patch.object(TimeIOManager, "get_type_id_dict", return_value={}),
+        patch.object(TimeIOManager, "get_ignore_things", return_value=[]),
+        patch.object(TimeIOManager, "get_things", return_value=[unknown]),
+        patch.object(
+            TimeIOManager,
+            "get_datastreams_of_thing",
+            return_value=[{"@iot.id": 5, "name": "Site:Thing:Neutrons:Raw"}],
+        ),
+        caplog.at_level(logging.WARNING),
+    ):
+        TimeIOManager.check_things()
+
+    assert "999" in caplog.text
+    assert "/sensor_management" in caplog.text
+
+
 def test_a_thing_without_datastreams_fails_its_day(two_day_update, caplog):
     """collect_datastreams returns None for it; that is a failed day, not a crash."""
     with (

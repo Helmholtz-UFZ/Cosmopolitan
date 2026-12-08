@@ -13,6 +13,11 @@ model. Newest entries go at the top.
 - Updated `path/to/file.md` — short note on what changed.
 ```
 
+## 2026-12-08
+
+- Updated `knowledge/systems/timeio-integration.md` — `check_things()` logs unregistered Things
+  and continues instead of raising `ValueError`; register them on `/sensor_management`.
+
 ## 2026-11-03
 
 - Updated `knowledge/systems/timeio-integration.md` — the device registry is the `timeio_info`
